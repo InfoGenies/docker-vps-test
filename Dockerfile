@@ -7,7 +7,8 @@ RUN npm ci
 
 COPY . .
 RUN npx prisma generate
-RUN npm run build
+ARG DATABASE_URL=postgresql://build:build@localhost:5432/tasks
+RUN DATABASE_URL="$DATABASE_URL" npm run build
 
 ENV NODE_ENV=production
 EXPOSE 3000
