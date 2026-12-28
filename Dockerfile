@@ -1,16 +1,14 @@
-FROM node:22
-
-ENV NODE_ENV=production
+FROM node:20-slim
+RUN apt-get update -y && apt-get install -y openssl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
-COPY --chown=node:node package*.json ./
-RUN chown node:node /app
-USER node
+COPY package*.json ./
 RUN npm ci
 
-COPY --chown=node:node . .
-RUN DATABASE_URL=postgresql://app:build-only@localhost:5432/tasks npm run build
+COPY . .
+RUN npx prisma generate
+RUN npm run build
 
+ENV NODE_ENV=production
 EXPOSE 3000
-
 CMD ["npm", "start"]
