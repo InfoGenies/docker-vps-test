@@ -96,7 +96,7 @@ export default function Home() {
     <main className="page">
       <section className="todo">
         <p className="eyebrow">YOUR SPACE</p>
-        <h1>Tasks</h1>
+        <h1>Tasks For VPS Test</h1>
         <p className="intro">A little clarity, one task at a time.</p>
 
         <form className="task-form" onSubmit={addTask}>
